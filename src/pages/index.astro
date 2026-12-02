@@ -3,7 +3,7 @@ import { ArrowRight } from "@lucide/astro";
 import CtaBand from "@/components/CtaBand.astro";
 import Figure from "@/components/Figure.astro";
 import Hero from "@/components/Hero.astro";
-import ProductRows from "@/components/ProductRows.astro";
+import ProductRail from "@/components/ProductRail.astro";
 import SpecList from "@/components/SpecList.astro";
 import { MACHINING, TESTING, WELDING } from "@/data/capabilities";
 import { APPROVALS, CLIENTS, ISO_CERTIFICATES, SECTORS, STATS } from "@/data/company";
@@ -29,14 +29,11 @@ const shopFacts = [
 
   <section class="band">
     <div class="container">
-      <div class="band-head">
-        <h2 class="t-h2 measure-display">What we build</h2>
-        <p class="t-lead ink-2 measure-reading">
-          Engineered fabrications and machined components for rail, bridges, power generation,
-          process plants and motor manufacturers.
-        </p>
-      </div>
-      <ProductRows products={PRODUCTS} />
+      <ProductRail
+        title="What we build"
+        lead="Engineered fabrications and machined components for rail, bridges, power generation, process plants and motor manufacturers."
+        products={PRODUCTS}
+      />
     </div>
   </section>
 

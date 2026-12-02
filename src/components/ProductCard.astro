@@ -1,0 +1,29 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import ProductDrawing from "@/components/ProductDrawing.astro";
+import type { Product } from "@/data/types";
+
+interface Props {
+  product: Product;
+  draw?: "load" | "view";
+  /** Seconds before this card's drawing starts, to stagger a row. */
+  delay?: number;
+  heading?: "h2" | "h3";
+}
+
+const { product, draw, delay = 0.1, heading: Heading = "h3" } = Astro.props;
+---
+
+<a class="product-card" href={`/products/${product.slug}/`} style={`--draw-delay: ${delay}s`}>
+  <div class="product-card-panel on-dark">
+    <ProductDrawing slug={product.slug} draw={draw} />
+  </div>
+  <div class="product-card-body">
+    <Heading class="t-h3">{product.name}</Heading>
+    <p class="ink-2">{product.summary}</p>
+    <span class="product-card-more">
+      View product
+      <ArrowRight aria-hidden="true" />
+    </span>
+  </div>
+</a>

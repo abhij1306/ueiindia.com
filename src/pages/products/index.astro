@@ -1,7 +1,7 @@
 ---
 import CtaBand from "@/components/CtaBand.astro";
 import PageHeader from "@/components/PageHeader.astro";
-import ProductRows from "@/components/ProductRows.astro";
+import ProductCard from "@/components/ProductCard.astro";
 import { PRODUCTS } from "@/data/products";
 import Layout from "@/layouts/Layout.astro";
 import { buildPageSchema } from "@/lib/schema";
@@ -30,7 +30,15 @@ const crumbs = [{ name: "Products", path: "/products/" }];
   />
   <section class="band">
     <div class="container">
-      <ProductRows products={PRODUCTS} />
+      <ul class="grid-4">
+        {
+          PRODUCTS.map((product, index) => (
+            <li>
+              <ProductCard product={product} draw="load" delay={0.1 + index * 0.08} heading="h2" />
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
   <CtaBand />

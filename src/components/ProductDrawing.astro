@@ -1,0 +1,221 @@
+---
+/**
+ * Line drawings of each product family, in the manner of a general arrangement drawing.
+ * Every stroke carries pathLength="1" so one dash of length 1 can draw it in (see drawing.css).
+ */
+interface Props {
+  slug: string;
+  /** "load" draws the strokes in on page load, "view" when the drawing scrolls into view. */
+  draw?: "load" | "view";
+  /** Small annotation labels. Off at thumbnail sizes. */
+  labels?: boolean;
+  class?: string;
+}
+
+const { slug, draw, labels = false, class: className } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 240 160"
+  class:list={["drawing", className]}
+  data-draw={draw}
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    slug === "railway-bridge-girders" && (
+      <g>
+        <path class="faint" d="M8 142H232" />
+        <path pathLength="1" d="M12 40H228" />
+        <rect pathLength="1" x="20" y="46" width="200" height="6" />
+        <rect pathLength="1" x="20" y="98" width="200" height="6" />
+        <path pathLength="1" d="M20 52V98M220 52V98" />
+        <path
+          pathLength="1"
+          d="M45 52V98M70 52V98M95 52V98M120 52V98M145 52V98M170 52V98M195 52V98"
+        />
+        <path pathLength="1" d="M26 104H42L46 112H22Z" />
+        <path pathLength="1" d="M198 104H214L218 112H194Z" />
+        <path pathLength="1" d="M18 142V112H50V142" />
+        <path pathLength="1" d="M190 142V112H222V142" />
+        <path
+          pathLength="1"
+          class="accent"
+          d="M34 128H206M34 128L40 124M34 128L40 132M206 128L200 124M206 128L200 132"
+        />
+        {labels && (
+          <text x="120" y="123" text-anchor="middle">
+            Span
+          </text>
+        )}
+      </g>
+    )
+  }
+  {
+    slug === "heat-exchangers-pressure-vessels" && (
+      <g>
+        <path class="faint" d="M40 128H200" />
+        <path class="faint" d="M56 66H184M56 74H184M56 86H184M56 94H184" />
+        <rect pathLength="1" x="56" y="56" width="128" height="48" />
+        <path pathLength="1" d="M56 52H44Q28 80 44 108H56M56 50V110" />
+        <path pathLength="1" d="M184 52H196Q212 80 196 108H184M184 50V110" />
+        <path pathLength="1" d="M72 56V42M84 56V42M68 42H88" />
+        <path pathLength="1" d="M120 104V118M132 104V118M116 118H136" />
+        <path pathLength="1" d="M76 104L70 128H98L92 104" />
+        <path pathLength="1" d="M148 104L142 128H170L164 104" />
+        <path pathLength="1" class="accent" d="M82 56V92M108 68V104M134 56V92M160 68V104" />
+        <path pathLength="1" class="accent" d="M78 36V22M74 26L78 22L82 26" />
+        <path pathLength="1" class="accent" d="M126 122V136M122 132L126 136L130 132" />
+        {labels && (
+          <text x="92" y="30">
+            Out
+          </text>
+        )}
+        {labels && (
+          <text x="136" y="140">
+            In
+          </text>
+        )}
+      </g>
+    )
+  }
+  {
+    slug === "railway-loco-wagon-components" && (
+      <g>
+        <path class="faint" d="M16 130H224" />
+        <circle pathLength="1" cx="70" cy="104" r="26" />
+        <circle pathLength="1" cx="170" cy="104" r="26" />
+        <path pathLength="1" d="M30 70H98L110 84H130L142 70H210V80H146L134 94H106L94 80H30Z" />
+        <rect pathLength="1" x="60" y="94" width="20" height="20" />
+        <rect pathLength="1" x="160" y="94" width="20" height="20" />
+        <path pathLength="1" d="M62 80V94M78 80V94M162 80V94M178 80V94" />
+        <rect pathLength="1" x="104" y="58" width="32" height="12" />
+        <path pathLength="1" d="M120 58V48M112 48H128M104 116H136" />
+        <path pathLength="1" class="accent" d="M110 94L116 98L110 102L116 106L110 110L116 114" />
+        <path pathLength="1" class="accent" d="M124 94L130 98L124 102L130 106L124 110L130 114" />
+        <circle pathLength="1" class="accent" cx="70" cy="104" r="5" />
+        <circle pathLength="1" class="accent" cx="170" cy="104" r="5" />
+      </g>
+    )
+  }
+  {
+    slug === "hydro-power-components" && (
+      <g>
+        <path class="faint" d="M120 18V150M54 84H186" />
+        <circle class="faint" cx="120" cy="84" r="30" />
+        <path
+          pathLength="1"
+          d="M120 26L130 27.5L139.4 30.8L148 35.5L155.6 41.6L161.9 48.9L166.8 57L170.1 65.8L171.9 74.9L172 84L170.6 92.9L167.6 101.3L163.3 109L157.8 115.7L151.3 121.3L144 125.6L136.2 128.5L128.1 130L120 130L112.1 128.6L104.7 126L98 122.1L92.1 117.2L87.3 111.4L83.6 105L81.2 98.1L80 91.1L80 84L81.3 77.2L83.7 70.8L87.1 65L91.4 60L96.4 55.9L102 52.8"
+        />
+        <path pathLength="1" d="M120 26H20M20 56H100M20 20V62" />
+        <circle pathLength="1" cx="120" cy="84" r="22" />
+        <circle pathLength="1" cx="120" cy="84" r="6" />
+        <path
+          pathLength="1"
+          class="accent"
+          d="M128 84Q136.9 85.5 137.3 97.5M125.7 89.7Q130.9 97 122.7 105.8M120 92Q118.5 100.9 106.5 101.3M114.3 89.7Q107 94.9 98.2 86.7M112 84Q103.1 82.5 102.7 70.5M114.3 78.3Q109.1 71 117.3 62.2M120 76Q121.5 67.1 133.5 66.7M125.7 78.3Q133 73.1 141.8 81.3"
+        />
+        <path pathLength="1" class="accent" d="M30 41H70M64 36L70 41L64 46" />
+      </g>
+    )
+  }
+  {
+    slug === "ht-lt-motor-components" && (
+      <g>
+        <path class="faint" d="M40 132H210" />
+        <path class="faint" d="M184 66V102M190 68V100M32 84H48" />
+        <rect pathLength="1" x="64" y="52" width="112" height="64" rx="4" />
+        <path pathLength="1" d="M72 62H168M72 72H168M72 82H168M72 92H168M72 102H168" />
+        <path pathLength="1" d="M64 56H56V112H64" />
+        <path pathLength="1" d="M176 54H196Q204 84 196 114H176" />
+        <rect pathLength="1" x="28" y="78" width="28" height="12" />
+        <path pathLength="1" d="M72 116L66 132H98L92 116" />
+        <path pathLength="1" d="M148 116L142 132H174L168 116" />
+        <rect pathLength="1" class="accent" x="100" y="30" width="40" height="22" />
+        <path pathLength="1" class="accent" d="M108 38H132M108 44H132" />
+      </g>
+    )
+  }
+  {
+    slug === "phase-segregated-terminal-boxes" && (
+      <g>
+        <rect pathLength="1" x="40" y="24" width="160" height="96" rx="3" />
+        <circle pathLength="1" cx="48" cy="32" r="2" />
+        <circle pathLength="1" cx="192" cy="32" r="2" />
+        <circle pathLength="1" cx="48" cy="112" r="2" />
+        <circle pathLength="1" cx="192" cy="112" r="2" />
+        <circle pathLength="1" cx="66" cy="60" r="14" />
+        <circle pathLength="1" cx="120" cy="60" r="14" />
+        <circle pathLength="1" cx="174" cy="60" r="14" />
+        <circle pathLength="1" cx="66" cy="60" r="5" />
+        <circle pathLength="1" cx="120" cy="60" r="5" />
+        <circle pathLength="1" cx="174" cy="60" r="5" />
+        <path pathLength="1" d="M66 74V94M120 74V94M174 74V94" />
+        <rect pathLength="1" x="58" y="120" width="16" height="12" />
+        <rect pathLength="1" x="112" y="120" width="16" height="12" />
+        <rect pathLength="1" x="166" y="120" width="16" height="12" />
+        <path pathLength="1" d="M66 132V150M120 132V150M174 132V150" />
+        <path pathLength="1" class="accent" d="M93 30V114M147 30V114" />
+        {labels && (
+          <text x="66" y="110" text-anchor="middle">
+            R
+          </text>
+        )}
+        {labels && (
+          <text x="120" y="110" text-anchor="middle">
+            Y
+          </text>
+        )}
+        {labels && (
+          <text x="174" y="110" text-anchor="middle">
+            B
+          </text>
+        )}
+      </g>
+    )
+  }
+  {
+    slug === "transformer-tanks" && (
+      <g>
+        <path class="faint" d="M40 146H200" />
+        <rect pathLength="1" x="70" y="62" width="100" height="70" />
+        <path pathLength="1" d="M66 62H174" />
+        <path pathLength="1" d="M62 70V124M54 70V124M46 70V124M70 72H46M70 122H46" />
+        <path pathLength="1" d="M178 70V124M186 70V124M194 70V124M170 72H194M170 122H194" />
+        <rect pathLength="1" x="160" y="20" width="52" height="18" rx="9" />
+        <path pathLength="1" d="M172 38V62" />
+        <circle pathLength="1" cx="86" cy="139" r="6" />
+        <circle pathLength="1" cx="154" cy="139" r="6" />
+        <path
+          pathLength="1"
+          class="accent"
+          d="M96 62V38M91 56H101M91 50H101M92 44H100M120 62V38M115 56H125M115 50H125M116 44H124M144 62V38M139 56H149M139 50H149M140 44H148"
+        />
+      </g>
+    )
+  }
+  {
+    slug === "epoxy-insulation-rubber-components" && (
+      <g>
+        <path class="faint" d="M76 14V146" />
+        <rect pathLength="1" x="66" y="22" width="20" height="8" />
+        <path pathLength="1" d="M70 30V130M82 30V130" />
+        <path
+          pathLength="1"
+          d="M70 44L52 52H100L82 44M70 62L52 70H100L82 62M70 80L52 88H100L82 80M70 98L52 106H100L82 98M70 116L52 124H100L82 116"
+        />
+        <rect pathLength="1" x="62" y="130" width="28" height="8" />
+        <circle pathLength="1" class="accent" cx="166" cy="62" r="32" />
+        <circle pathLength="1" class="accent" cx="166" cy="62" r="18" />
+        <circle pathLength="1" cx="187.7" cy="74.5" r="2.5" />
+        <circle pathLength="1" cx="166" cy="87" r="2.5" />
+        <circle pathLength="1" cx="144.3" cy="74.5" r="2.5" />
+        <circle pathLength="1" cx="144.3" cy="49.5" r="2.5" />
+        <circle pathLength="1" cx="166" cy="37" r="2.5" />
+        <circle pathLength="1" cx="187.7" cy="49.5" r="2.5" />
+        <rect pathLength="1" x="140" y="110" width="52" height="28" rx="14" />
+        <rect pathLength="1" x="150" y="118" width="32" height="12" rx="6" />
+      </g>
+    )
+  }
+</svg>
