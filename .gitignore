@@ -1,0 +1,19 @@
+# Reference export of the old site (source material, not part of the build)
+ueiindia-website-export/
+
+node_modules/
+.pnpm-store/
+dist/
+.astro/
+.vercel/
+.wrangler/
+test-results/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+*.tsbuildinfo
+.playwright-mcp/

@@ -1,0 +1,15 @@
+{
+  "limit_tokens": 6000,
+  "bytes_per_token": 4,
+  "extensions": [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".py"],
+  "ignore": [
+    { "glob": "**/*.test.*", "reason": "tests are not limited" },
+    { "glob": "**/*.spec.*", "reason": "tests are not limited" },
+    { "glob": "**/test/**", "reason": "tests are not limited" },
+    { "glob": "**/tests/**", "reason": "tests are not limited" },
+    { "glob": "**/test_*.py", "reason": "tests are not limited" },
+    { "glob": "**/generated/**", "reason": "generated code" },
+    { "glob": "**/*.gen.*", "reason": "generated code" },
+    { "glob": "**/migrations/**", "reason": "migrations are append-only history" }
+  ]
+}

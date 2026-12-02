@@ -1,0 +1,22 @@
+---
+import { CTA } from "@/data/site";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout title="Page not found | United Engineering Industries" noindex>
+  <section class="band band-dark on-dark">
+    <div class="container stack-lg">
+      <div class="stack">
+        <h1 class="t-h1">Page not found</h1>
+        <p class="t-lead ink-2 measure-reading">
+          The page may have moved when the site was rebuilt. The products list and the home page are
+          the best places to start.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/">Go to the home page</a>
+        <a class="btn btn-secondary" href={CTA.secondary.href}>{CTA.secondary.label}</a>
+      </div>
+    </div>
+  </section>
+</Layout>

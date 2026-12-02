@@ -1,0 +1,130 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import CtaBand from "@/components/CtaBand.astro";
+import Figure from "@/components/Figure.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { FOUNDERS, SECTORS, STATS } from "@/data/company";
+import { FILM } from "@/data/images";
+import { SITE } from "@/data/site";
+import Layout from "@/layouts/Layout.astro";
+import { buildPageSchema } from "@/lib/schema";
+
+const title = "About United Engineering Industries | Since 1973";
+const description =
+  "Founded in Bhopal in 1973, United Engineering Industries manufactures heavy fabricated and machined components for rail, power, steel and process industries.";
+const crumbs = [{ name: "About", path: "/about/" }];
+---
+
+<Layout
+  title={title}
+  description={description}
+  jsonLd={buildPageSchema({ path: "/about/", title, description, crumbs, type: "AboutPage" })}
+>
+  <PageHeader
+    title="Established in 1973"
+    lead="A successful venture is one that lays a firm foundation with the bricks thrown at it. Self belief and action built United Engineering Industries."
+    crumbs={crumbs}
+  />
+
+  <section class="band">
+    <div class="container stack-lg">
+      <div class="split">
+        <div class="stack-lg">
+          <h2 class="t-h2">The company</h2>
+          <Figure image={FILM.goldenFloor} eager />
+        </div>
+        <div class="stack">
+          <p class="t-lead">
+            {SITE.legalName} has worked in heavy manufacturing since {SITE.founded}. We are a one
+            stop manufacturer of highly engineered heavy metal fabricated and machined components.
+          </p>
+          <p class="ink-2">
+            We supply assemblies for rail transportation, steel bridges and girders, nuclear power,
+            thermal and hydro energy, steel, cement and minerals, and petrochemicals. Our components
+            are supplied in India and abroad. We are an RDSO and IBR approved company, and a leading
+            manufacturer of phase segregated terminal boxes in Bhopal, designed in house and
+            supplied to order.
+          </p>
+          <p class="ink-2">
+            We also install and maintain the products we make. They are fabricated from quality
+            material and valued for robust construction, reliability, abrasion resistance, high
+            tensile strength and long life. Specially designed supply schemes keep them cost
+            effective.
+          </p>
+          <p class="ink-2">
+            Fabrication is offered as a complete service from start to finish, tested to
+            international quality standards and built to each customer's specification. Stress
+            relieving, shot blasting and product testing are all done in house.
+          </p>
+          <p class="ink-2">
+            Founded by {FOUNDERS.join(" and ")}. Led today by {SITE.director.name},
+            {SITE.director.role}.
+          </p>
+          <p>
+            <a class="link" href={SITE.filmUrl} rel="noopener">
+              Watch the company film
+              <ArrowRight aria-hidden="true" />
+            </a>
+          </p>
+        </div>
+      </div>
+      <dl class="stats">
+        {
+          STATS.map((stat) => (
+            <div>
+              <dt class="ink-2">{stat.label}</dt>
+              <dd class="t-figure">{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band-card">
+    <div class="container split">
+      <h2 class="t-h2">Vision and mission</h2>
+      <div class="stack-lg">
+        <div class="stack">
+          <h3 class="t-h3">Aspiration to grow</h3>
+          <p class="ink-2">
+            Every member of society aspires to a better standard of living, which is directly linked
+            to the economic growth of the individual and so of society. Economic growth is the
+            increasing capacity of the economy to satisfy those expectations and aspirations.
+          </p>
+        </div>
+        <div class="stack">
+          <h3 class="t-h3">Evolution of society</h3>
+          <p class="ink-2">
+            Many individuals succeed in their own economic goals, but few think about others.
+            Collective and sustainable success is what benefits the evolution of society as a whole,
+            and it guides how we grow.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container split">
+      <h2 class="t-h2">Industries we serve</h2>
+      <div class="stack-lg">
+        <ul class="bullets">
+          {SECTORS.map((sector) => <li>{sector}</li>)}
+        </ul>
+        <div class="btn-row">
+          <a class="link" href="/awards/">
+            Awards and recognition
+            <ArrowRight aria-hidden="true" />
+          </a>
+          <a class="link" href="/gallery/">
+            Gallery
+            <ArrowRight aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

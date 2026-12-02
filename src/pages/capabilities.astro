@@ -1,0 +1,93 @@
+---
+import CtaBand from "@/components/CtaBand.astro";
+import Figure from "@/components/Figure.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import SpecList from "@/components/SpecList.astro";
+import {
+  ENGINEERING_SCOPE,
+  FABRICATION,
+  MACHINING,
+  PLANT_FACTS,
+  TESTING,
+  WELDER_QUALIFICATION,
+  WELDING,
+} from "@/data/capabilities";
+import { FILM } from "@/data/images";
+import Layout from "@/layouts/Layout.astro";
+import { buildPageSchema } from "@/lib/schema";
+
+const title = "Fabrication & Machining Capabilities | UEI Bhopal";
+const description =
+  "96,000 sq ft plant with 80 MT lifting capacity, CNC cutting, five welding processes, vertical turret lathes up to 3.3 m, shot blasting and in-house NDT.";
+const crumbs = [{ name: "Capabilities", path: "/capabilities/" }];
+---
+
+<Layout
+  title={title}
+  description={description}
+  jsonLd={buildPageSchema({ path: "/capabilities/", title, description, crumbs })}
+>
+  <PageHeader
+    title="Capabilities"
+    lead="Heavy fabrication and machining with quality checks at each stage, so projects of any volume are completed on schedule under one roof."
+    crumbs={crumbs}
+  />
+
+  <section class="band">
+    <div class="container split">
+      <div class="stack-lg">
+        <h2 class="t-h2">Plant and fabrication</h2>
+        <Figure image={FILM.craneBay} eager />
+      </div>
+      <div class="stack-lg">
+        <SpecList rows={PLANT_FACTS} />
+        <SpecList rows={FABRICATION} />
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-card">
+    <div class="container split">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2 class="t-h2">Welding</h2>
+          <p class="ink-2">{WELDER_QUALIFICATION}</p>
+        </div>
+        <Figure image={FILM.welder} />
+      </div>
+      <SpecList rows={WELDING.map((process) => ({ label: process.code, value: process.name }))} />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container split">
+      <div class="stack-lg">
+        <h2 class="t-h2">Machining</h2>
+        <Figure image={FILM.machineHall} />
+      </div>
+      <SpecList rows={MACHINING} />
+    </div>
+  </section>
+
+  <section class="band band-card">
+    <div class="container split">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2 class="t-h2">Testing</h2>
+          <p class="ink-2">Non-destructive and proof testing are carried out in house.</p>
+        </div>
+        <ul class="bullets">
+          {TESTING.map((test) => <li>{test}</li>)}
+        </ul>
+      </div>
+      <div class="stack">
+        <h2 class="t-h3">What we take on</h2>
+        <ul class="bullets">
+          {ENGINEERING_SCOPE.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

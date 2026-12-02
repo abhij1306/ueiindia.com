@@ -1,0 +1,14 @@
+# Fast checks on staged files. Full checks run in CI.
+pre-commit:
+  parallel: true
+  exclude:
+    - "pnpm-lock.yaml"
+  commands:
+    format:
+      glob: "*.{ts,js,mjs,json,css,md,yml,yaml,astro}"
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    token-size:
+      run: node tools/check-token-size.mjs --staged
+    diff-check:
+      run: git diff --cached --check -- {staged_files}

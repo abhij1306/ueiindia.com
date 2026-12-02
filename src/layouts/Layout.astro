@@ -1,0 +1,82 @@
+---
+import "@/styles/globals.css";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { SITE } from "@/data/site";
+import type { JsonLd } from "@/lib/schema";
+import fontUrl from "@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  jsonLd?: JsonLd;
+  /** The header sits over a full-bleed hero instead of above the page. */
+  overlayHeader?: boolean;
+  preloadImage?: string;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  noindex = false,
+  jsonLd,
+  overlayHeader = false,
+  preloadImage,
+} = Astro.props;
+
+const canonical = `${SITE.url}${Astro.url.pathname}`;
+const image = `${SITE.url}/og.jpg`;
+const imageAlt = "Overhead cranes in the United Engineering Industries fabrication bay";
+const robots = noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large";
+const serializedJsonLd = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#131211" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    {preloadImage && <link rel="preload" href={preloadImage} as="image" fetchpriority="high" />}
+
+    {
+      serializedJsonLd && (
+        <script is:inline type="application/ld+json" set:html={serializedJsonLd} />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header overlay={overlayHeader} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

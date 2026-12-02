@@ -1,0 +1,88 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import ContactForm from "@/components/ContactForm.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { SITE } from "@/data/site";
+import Layout from "@/layouts/Layout.astro";
+import { buildPageSchema } from "@/lib/schema";
+
+const title = "Contact United Engineering Industries, Bhopal";
+const description =
+  "Request a quotation from United Engineering Industries, Govindpura Industrial Area, Bhopal. Phone +91 95891 14089 or email united@ueiindia.com.";
+const crumbs = [{ name: "Contact", path: "/contact/" }];
+---
+
+<Layout
+  title={title}
+  description={description}
+  jsonLd={buildPageSchema({ path: "/contact/", title, description, crumbs, type: "ContactPage" })}
+>
+  <PageHeader
+    title="Request a quote"
+    lead="Tell us the item, quantity and delivery schedule. Attach drawings to the email if you have them."
+    crumbs={crumbs}
+  />
+
+  <section class="band">
+    <div class="container split">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2 class="t-h3">Works and office</h2>
+          <address class="contact-address">
+            <span>{SITE.legalName}</span>
+            {SITE.address.lines.map((line) => <span>{line}</span>)}
+          </address>
+          <p>
+            <a class="link" href={SITE.mapUrl} rel="noopener">
+              Open in Google Maps
+              <ArrowRight aria-hidden="true" />
+            </a>
+          </p>
+        </div>
+        <dl class="spec">
+          <div>
+            <dt>Phone</dt>
+            <dd><a class="link" href={SITE.phone.href}>{SITE.phone.display}</a></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+          </div>
+          <div>
+            <dt>{SITE.director.role}</dt>
+            <dd>
+              {SITE.director.name}
+              <br />
+              <a class="link" href={SITE.director.phone.href}>{SITE.director.phone.display}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd><a class="link" href={SITE.whatsapp} rel="noopener">Chat on WhatsApp</a></dd>
+          </div>
+          <div>
+            <dt>Careers</dt>
+            <dd><a class="link" href={`mailto:${SITE.careersEmail}`}>{SITE.careersEmail}</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="card">
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-address {
+    display: grid;
+    font-style: normal;
+    color: var(--color-ink-2);
+  }
+
+  .contact-address span:first-child {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+</style>

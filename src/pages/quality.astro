@@ -1,0 +1,126 @@
+---
+import { Image } from "astro:assets";
+import { ArrowRight, Download } from "@lucide/astro";
+import iso10002 from "@/assets/images/certs/iso-10002-2014.png";
+import iso14001 from "@/assets/images/certs/iso-14001-2015.png";
+import iso45001 from "@/assets/images/certs/iso-45001-2018.png";
+import iso9001 from "@/assets/images/certs/iso-9001-2015.png";
+import CtaBand from "@/components/CtaBand.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import SpecList from "@/components/SpecList.astro";
+import { WELDER_QUALIFICATION } from "@/data/capabilities";
+import { APPROVALS, APPROVAL_DOCUMENTS, ISO_CERTIFICATES } from "@/data/company";
+import Layout from "@/layouts/Layout.astro";
+import { buildPageSchema } from "@/lib/schema";
+
+const marks = { iso9001, iso14001, iso45001, iso10002 };
+const title = "Quality, Certificates & Approvals | UEI Bhopal";
+const description =
+  "ISO 9001, ISO 14001 and ISO 45001 certified. Approved by RDSO, IBR, ICF and DLW for bridge girders, pressure parts and railway components. EN 15085-2.";
+const crumbs = [{ name: "Quality", path: "/quality/" }];
+---
+
+<Layout
+  title={title}
+  description={description}
+  jsonLd={buildPageSchema({ path: "/quality/", title, description, crumbs })}
+>
+  <PageHeader
+    title="Quality and approvals"
+    lead="United is an ISO certified company and follows quality management systems across the entire business process."
+    crumbs={crumbs}
+  />
+
+  <section class="band">
+    <div class="container">
+      <div class="band-head">
+        <h2 class="t-h2">Certifications</h2>
+      </div>
+      <ul class="grid-4">
+        {
+          ISO_CERTIFICATES.map((certificate) => (
+            <li class="card cert">
+              <Image src={marks[certificate.image]} alt="" width={72} height={72} loading="eager" />
+              <div>
+                <h3 class="t-h3">{certificate.code}</h3>
+                <p class="ink-2">{certificate.scope}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band-card">
+    <div class="container split">
+      <div class="stack">
+        <h2 class="t-h2">Approvals</h2>
+        <p class="ink-2">{WELDER_QUALIFICATION}</p>
+      </div>
+      <SpecList
+        rows={APPROVALS.map((approval) => ({ label: approval.body, value: approval.scope }))}
+      />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container split">
+      <div class="stack-lg">
+        <h2 class="t-h2">Approval documents</h2>
+        <a class="link" href="/capabilities/">
+          Testing facilities
+          <ArrowRight aria-hidden="true" />
+        </a>
+      </div>
+      <ul class="rows">
+        {
+          APPROVAL_DOCUMENTS.map((document) => (
+            <li>
+              <a class="doc" href={document.href}>
+                <span class="rows-title t-label">{document.title}</span>
+                <span class="rows-summary t-small">PDF</span>
+                <Download aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style>
+  .cert {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+
+  .cert img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .rows a.doc {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+  }
+
+  .rows a.doc .rows-summary {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .rows a.doc :global(svg) {
+    grid-column: auto;
+    grid-row: auto;
+    margin-top: 0;
+  }
+
+  .rows a.doc:hover :global(svg) {
+    transform: none;
+  }
+</style>

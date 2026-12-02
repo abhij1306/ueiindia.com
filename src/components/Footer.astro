@@ -1,0 +1,129 @@
+---
+import { PRODUCTS } from "@/data/products";
+import { FOOTER_COMPANY_LINKS, SITE } from "@/data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="stack">
+        <p class="t-h3">{SITE.legalName}</p>
+        <p class="ink-2 t-small footer-about">
+          Heavy fabrication and machining in Bhopal since {SITE.founded}. ISO 9001, ISO 14001 and
+          ISO 45001 certified. RDSO and IBR approved.
+        </p>
+      </div>
+
+      <nav aria-label="Products" class="stack">
+        <h2 class="t-label">Products</h2>
+        <ul class="footer-links">
+          {
+            PRODUCTS.map((product) => (
+              <li>
+                <a href={`/products/${product.slug}/`}>{product.name}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-label="Company" class="stack">
+        <h2 class="t-label">Company</h2>
+        <ul class="footer-links">
+          {
+            FOOTER_COMPANY_LINKS.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="stack">
+        <h2 class="t-label">Contact</h2>
+        <address class="footer-links">
+          {SITE.address.lines.map((line) => <span>{line}</span>)}
+          <a href={SITE.phone.href}>{SITE.phone.display}</a>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </address>
+      </div>
+    </div>
+
+    <div class="footer-base t-small ink-2">
+      <p>© {year} {SITE.legalName}</p>
+      <ul>
+        <li><a href={SITE.social.youtube} rel="noopener">YouTube</a></li>
+        <li><a href={SITE.social.facebook} rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-dark);
+    padding-block: 64px 32px;
+    border-top: 1px solid var(--color-line-dark);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 48px 32px;
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
+  .footer-about {
+    max-width: 320px;
+  }
+
+  .footer-links {
+    display: grid;
+    gap: 8px;
+    font-style: normal;
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+    color: var(--color-on-dark-2);
+  }
+
+  .footer-links a,
+  .footer-base a {
+    color: var(--color-on-dark-2);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover,
+  .footer-base a:hover {
+    color: var(--color-on-dark);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-line-dark);
+  }
+
+  .footer-base ul {
+    display: flex;
+    gap: 24px;
+  }
+</style>

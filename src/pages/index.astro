@@ -1,0 +1,152 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import CtaBand from "@/components/CtaBand.astro";
+import Figure from "@/components/Figure.astro";
+import Hero from "@/components/Hero.astro";
+import ProductRows from "@/components/ProductRows.astro";
+import SpecList from "@/components/SpecList.astro";
+import { MACHINING, TESTING, WELDING } from "@/data/capabilities";
+import { APPROVALS, CLIENTS, ISO_CERTIFICATES, SECTORS, STATS } from "@/data/company";
+import { FILM } from "@/data/images";
+import { PRODUCTS } from "@/data/products";
+import { SITE } from "@/data/site";
+import Layout from "@/layouts/Layout.astro";
+import { buildHomeSchema } from "@/lib/schema";
+
+const shopFacts = [
+  { label: "Welding processes", value: WELDING.map((process) => process.code).join(", ") },
+  { label: MACHINING[0].label, value: MACHINING[0].value },
+  { label: "Surface treatment", value: "Shot blasting, stress relieving and painting in house" },
+  {
+    label: "Testing",
+    value: `${TESTING.length} in-house facilities, including NDT and hydro test`,
+  },
+];
+---
+
+<Layout jsonLd={buildHomeSchema()} overlayHeader preloadImage="/media/hero-poster.jpg">
+  <Hero />
+
+  <section class="band">
+    <div class="container">
+      <div class="band-head">
+        <h2 class="t-h2 measure-display">What we build</h2>
+        <p class="t-lead ink-2 measure-reading">
+          Engineered fabrications and machined components for rail, bridges, power generation,
+          process plants and motor manufacturers.
+        </p>
+      </div>
+      <ProductRows products={PRODUCTS} />
+    </div>
+  </section>
+
+  <section class="band band-card">
+    <div class="container split">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2 class="t-h2">One shop for cutting, welding, machining, finishing and testing</h2>
+          <p class="ink-2">
+            In-house capability with quality checks at each stage lets us deliver heavy engineering
+            components on schedule, to your specification and project requirements.
+          </p>
+        </div>
+        <SpecList rows={shopFacts} />
+        <a class="link" href="/capabilities/">
+          All capabilities
+          <ArrowRight aria-hidden="true" />
+        </a>
+      </div>
+      <Figure image={FILM.vtl} />
+    </div>
+  </section>
+
+  <section class="band band-dark on-dark">
+    <div class="container split">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2 class="t-h2">Certified systems, approved shop</h2>
+          <p class="ink-2">
+            Certified to {
+              ISO_CERTIFICATES.slice(0, 3)
+                .map((certificate) => certificate.code)
+                .join(", ")
+            }. Our welders are qualified to ASME, IBR, ISO and IS standards.
+          </p>
+        </div>
+        <a class="link" href="/quality/">
+          Certificates and approvals
+          <ArrowRight aria-hidden="true" />
+        </a>
+      </div>
+      <SpecList
+        rows={APPROVALS.map((approval) => ({ label: approval.body, value: approval.scope }))}
+      />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container stack-lg">
+      <div class="split">
+        <div class="stack-lg">
+          <div class="stack">
+            <h2 class="t-h2">Building heavy engineering since {SITE.founded}</h2>
+            <p class="ink-2">
+              United Engineering Industries is a one stop manufacturer of highly engineered heavy
+              metal fabricated and machined components. Our work is supplied across India and
+              abroad, and we also install and maintain what we build.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="link" href="/about/">
+              About the company
+              <ArrowRight aria-hidden="true" />
+            </a>
+            <a class="link" href={SITE.filmUrl} rel="noopener">
+              Watch the company film
+              <ArrowRight aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        <Figure image={FILM.shopWide} />
+      </div>
+      <dl class="stats">
+        {
+          STATS.map((stat) => (
+            <div>
+              <dt class="ink-2">{stat.label}</dt>
+              <dd class="t-figure">{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band-card">
+    <div class="container stack-lg">
+      <div class="split">
+        <h2 class="t-h2">Sectors and customers</h2>
+        <ul class="bullets sectors">
+          {SECTORS.map((sector) => <li>{sector}</li>)}
+        </ul>
+      </div>
+      <div class="stack">
+        <h3 class="t-label ink-2">Customers we have supplied</h3>
+        <ul class="names">
+          {CLIENTS.map((client) => <li>{client}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style>
+  @media (min-width: 640px) {
+    .sectors {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 32px;
+    }
+  }
+</style>

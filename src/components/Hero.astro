@@ -1,0 +1,199 @@
+---
+import { ArrowRight, Pause, Play } from "@lucide/astro";
+import { PLANT_FACTS } from "@/data/capabilities";
+import { CTA, SITE } from "@/data/site";
+---
+
+<section class="hero on-dark">
+  <video
+    class="hero-video"
+    id="hero-video"
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster="/media/hero-poster.jpg"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <source src="/media/hero.mp4" type="video/mp4" />
+  </video>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="container hero-body">
+    <div class="stack-lg">
+      <div class="stack">
+        <p class="t-label hero-kicker">Bhopal, India. Established {SITE.founded}.</p>
+        <h1 class="t-display measure-display">
+          Heavy fabrication and machining, start to finish under one roof.
+        </h1>
+        <p class="t-lead measure-reading hero-lead">
+          {SITE.legalName} builds railway bridge girders, heat exchangers, pressure vessels and motor,
+          hydro and transformer components for customers in India and abroad.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={CTA.primary.href}>
+          {CTA.primary.label}
+          <ArrowRight aria-hidden="true" />
+        </a>
+        <a class="btn btn-secondary" href={CTA.secondary.href}>{CTA.secondary.label}</a>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <dl class="hero-facts">
+        {
+          PLANT_FACTS.map((fact) => (
+            <div>
+              <dt class="t-small">{fact.label}</dt>
+              <dd class="t-label">{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <button class="hero-toggle" id="hero-toggle" type="button" hidden>
+        <Pause class="icon-pause" aria-hidden="true" />
+        <Play class="icon-play" aria-hidden="true" />
+        <span class="hero-toggle-label">Pause video</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>("#hero-video");
+  const toggle = document.querySelector<HTMLButtonElement>("#hero-toggle");
+  const label = toggle?.querySelector<HTMLElement>(".hero-toggle-label");
+
+  if (video && toggle && label) {
+    const sync = () => {
+      toggle.toggleAttribute("data-paused", video.paused);
+      label.textContent = video.paused ? "Play video" : "Pause video";
+    };
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData =
+      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
+      true;
+
+    toggle.hidden = false;
+    video.addEventListener("play", sync);
+    video.addEventListener("pause", sync);
+    toggle.addEventListener("click", () => {
+      if (video.paused) void video.play();
+      else video.pause();
+    });
+    sync();
+
+    // The film plays on its own unless the visitor asked for less motion or less data.
+    if (!reducedMotion && !saveData) video.play().catch(sync);
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    min-height: max(640px, 100svh);
+    background: var(--color-dark);
+    overflow: hidden;
+  }
+
+  .hero-video,
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-video {
+    object-fit: cover;
+  }
+
+  .hero-shade {
+    background:
+      linear-gradient(90deg, rgb(19 18 17 / 0.78) 0%, rgb(19 18 17 / 0.3) 70%),
+      linear-gradient(0deg, rgb(19 18 17 / 0.92) 0%, rgb(19 18 17 / 0.2) 55%);
+  }
+
+  .hero-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 48px;
+    padding-top: 120px;
+    padding-bottom: 32px;
+  }
+
+  .hero-kicker {
+    color: var(--color-accent-on-dark);
+  }
+
+  .hero-lead {
+    color: var(--color-on-dark);
+  }
+
+  .hero-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-line-dark);
+  }
+
+  .hero-facts {
+    display: grid;
+    flex: 1 1 560px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 32px;
+  }
+
+  @media (min-width: 900px) {
+    .hero-facts {
+      grid-template-columns: repeat(4, auto);
+      justify-content: start;
+      gap: 16px 48px;
+    }
+  }
+
+  .hero-facts dt {
+    color: var(--color-on-dark-2);
+  }
+
+  .hero-toggle {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    border: 1px solid rgb(245 244 241 / 0.32);
+    background: rgb(19 18 17 / 0.4);
+    color: var(--color-on-dark);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .hero-toggle[hidden] {
+    display: none;
+  }
+
+  .hero-toggle :global(svg) {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hero-toggle :global(.icon-play),
+  .hero-toggle[data-paused] :global(.icon-pause) {
+    display: none;
+  }
+
+  .hero-toggle[data-paused] :global(.icon-play) {
+    display: block;
+  }
+</style>

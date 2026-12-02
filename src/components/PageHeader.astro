@@ -1,0 +1,45 @@
+---
+import type { Crumb } from "@/lib/schema";
+
+interface Props {
+  title: string;
+  lead?: string;
+  crumbs: Crumb[];
+}
+
+const { title, lead, crumbs } = Astro.props;
+---
+
+<section class="page-header on-dark">
+  <div class="container stack">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="/">Home</a></li>
+        {
+          crumbs.map((crumb, index) => (
+            <>
+              <li aria-hidden="true">/</li>
+              <li>
+                {index === crumbs.length - 1 ? (
+                  <span aria-current="page">{crumb.name}</span>
+                ) : (
+                  <a href={crumb.path}>{crumb.name}</a>
+                )}
+              </li>
+            </>
+          ))
+        }
+      </ol>
+    </nav>
+    <h1 class="t-h1 measure-display">{title}</h1>
+    {lead && <p class="t-lead ink-2 measure-reading">{lead}</p>}
+  </div>
+</section>
+
+<style>
+  .page-header {
+    background: var(--color-dark);
+    padding-block: 48px 64px;
+    border-top: 1px solid var(--color-line-dark);
+  }
+</style>

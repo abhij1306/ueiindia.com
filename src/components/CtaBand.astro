@@ -1,0 +1,30 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import { CTA, SITE } from "@/data/site";
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = "Send us your drawings",
+  text = "Share the specification, quantity and delivery schedule. Our team will review it and reply with a quotation.",
+} = Astro.props;
+---
+
+<section class="band band-dark on-dark">
+  <div class="container split">
+    <h2 class="t-h2">{title}</h2>
+    <div class="stack-lg">
+      <p class="t-lead ink-2 measure-reading">{text}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={CTA.primary.href}>
+          {CTA.primary.label}
+          <ArrowRight aria-hidden="true" />
+        </a>
+        <a class="btn btn-secondary" href={SITE.phone.href}>Call {SITE.phone.display}</a>
+      </div>
+    </div>
+  </div>
+</section>

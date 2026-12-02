@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+import type { SiteImage } from "@/data/images";
+
+interface Props {
+  image: SiteImage;
+  /** Layout width hint. "half" is a split column, "third" and "quarter" are grid cells. */
+  size?: "half" | "third" | "quarter";
+  caption?: boolean;
+  eager?: boolean;
+}
+
+const { image, size = "half", caption = false, eager = false } = Astro.props;
+
+const SIZES = {
+  half: "(min-width: 900px) 600px, 100vw",
+  third: "(min-width: 900px) 400px, (min-width: 640px) 50vw, 100vw",
+  quarter: "(min-width: 900px) 300px, (min-width: 640px) 50vw, 100vw",
+} as const;
+
+const widths = [320, 480, 640, 960, 1280].filter((width) => width <= image.src.width);
+if (!widths.includes(image.src.width) && image.src.width < 1280) widths.push(image.src.width);
+---
+
+<figure class="stack">
+  <div class="figure">
+    <Image
+      src={image.src}
+      alt={image.alt}
+      widths={widths}
+      sizes={SIZES[size]}
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : undefined}
+    />
+  </div>
+  {caption && <figcaption class="t-small ink-2">{image.alt}</figcaption>}
+</figure>

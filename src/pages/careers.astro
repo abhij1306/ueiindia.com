@@ -1,0 +1,124 @@
+---
+import { ChevronDown } from "@lucide/astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { ROLES } from "@/data/careers";
+import { SITE } from "@/data/site";
+import Layout from "@/layouts/Layout.astro";
+import { buildPageSchema } from "@/lib/schema";
+
+const title = "Careers | United Engineering Industries, Bhopal";
+const description =
+  "Current openings at United Engineering Industries in Bhopal, including Project Engineer and Data Entry Operator. Apply by email with your resume.";
+const crumbs = [{ name: "Careers", path: "/careers/" }];
+---
+
+<Layout
+  title={title}
+  description={description}
+  jsonLd={buildPageSchema({ path: "/careers/", title, description, crumbs })}
+>
+  <PageHeader
+    title="Careers"
+    lead="Bring your skills to a works that has built heavy engineering for five decades. Find a role that matches your experience and ambitions."
+    crumbs={crumbs}
+  />
+
+  <section class="band">
+    <div class="container split">
+      <div class="stack-lg">
+        <h2 class="t-h2">Current openings</h2>
+        <div class="card stack">
+          <h3 class="t-h3">How to apply</h3>
+          <p class="ink-2">
+            Email your resume and mention the position you are applying for in the subject line.
+          </p>
+          <p>
+            <a class="link" href={`mailto:${SITE.careersEmail}`}>{SITE.careersEmail}</a>
+          </p>
+          <p>
+            <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="roles">
+        {
+          ROLES.map((role) => (
+            <details class="role">
+              <summary>
+                <span class="stack role-head">
+                  <span class="t-h3">{role.title}</span>
+                  <span class="ink-2">{role.summary}</span>
+                  <span class="t-small ink-2">
+                    {role.department} · {role.qualification}
+                  </span>
+                </span>
+                <ChevronDown class="role-chevron" aria-hidden="true" />
+              </summary>
+              <div class="stack-lg role-body">
+                <p>{role.about}</p>
+                <div class="stack">
+                  <h4 class="t-label">Responsibilities</h4>
+                  <ul class="bullets">
+                    {role.responsibilities.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="stack">
+                  <h4 class="t-label">Requirements</h4>
+                  <ul class="bullets">
+                    {role.requirements.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <p>
+                  <a
+                    class="btn btn-primary"
+                    href={`mailto:${SITE.careersEmail}?subject=${encodeURIComponent(`Application: ${role.title}`)}`}
+                  >
+                    Apply for this role
+                  </a>
+                </p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .roles {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .role {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .role > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px;
+    align-items: start;
+    padding-block: 24px;
+  }
+
+  .role-head {
+    gap: 8px;
+  }
+
+  .role :global(.role-chevron) {
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    pointer-events: none;
+  }
+
+  .role-body {
+    padding-bottom: 32px;
+  }
+</style>

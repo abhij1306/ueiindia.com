@@ -1,0 +1,92 @@
+---
+import CtaBand from "@/components/CtaBand.astro";
+import Figure from "@/components/Figure.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { FILM, PHOTOS } from "@/data/images";
+import Layout from "@/layouts/Layout.astro";
+import { buildPageSchema } from "@/lib/schema";
+
+const title = "Gallery | United Engineering Industries, Bhopal";
+const description =
+  "Inside the United Engineering Industries works in Bhopal: fabrication bays, welding, machining, and finished girders, tanks and vessels.";
+const crumbs = [
+  { name: "About", path: "/about/" },
+  { name: "Gallery", path: "/gallery/" },
+];
+
+const shop = [
+  FILM.craneBay,
+  FILM.shopWide,
+  FILM.drum,
+  FILM.welder,
+  FILM.weldFrame,
+  FILM.cncCutting,
+  FILM.vtl,
+  FILM.machineHall,
+  FILM.drillOperator,
+  FILM.duct,
+  FILM.motorFrames,
+  FILM.sparks,
+];
+const work = [
+  PHOTOS.trussBridge,
+  PHOTOS.deckGirder,
+  PHOTOS.transformerTank,
+  PHOTOS.pressureVessel,
+  PHOTOS.hydroTest,
+  PHOTOS.exhibition,
+  PHOTOS.verticalLathe,
+  FILM.hangingPart,
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  jsonLd={buildPageSchema({ path: "/gallery/", title, description, crumbs })}
+>
+  <PageHeader
+    title="Gallery"
+    lead="The works at Govindpura, Bhopal, and some of what leaves it."
+    crumbs={crumbs}
+  />
+
+  <section class="band">
+    <div class="container">
+      <div class="band-head">
+        <h2 class="t-h2">On the shop floor</h2>
+      </div>
+      <div class="grid-3">
+        {
+          shop.map((image, index) => (
+            <Figure image={image} size="third" caption eager={index < 3} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-card">
+    <div class="container">
+      <div class="band-head">
+        <h2 class="t-h2">Products and projects</h2>
+      </div>
+      <div class="grid-4 work">
+        {work.map((image) => <Figure image={image} size="quarter" caption />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style>
+  .work :global(.figure) {
+    aspect-ratio: 3 / 2;
+  }
+
+  .work :global(.figure img) {
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

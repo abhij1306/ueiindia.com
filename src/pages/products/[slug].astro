@@ -1,0 +1,100 @@
+---
+import CtaBand from "@/components/CtaBand.astro";
+import Figure from "@/components/Figure.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import ProductRows from "@/components/ProductRows.astro";
+import SpecList from "@/components/SpecList.astro";
+import { PRODUCTS } from "@/data/products";
+import { SITE } from "@/data/site";
+import type { Product } from "@/data/types";
+import Layout from "@/layouts/Layout.astro";
+import { buildProductSchema } from "@/lib/schema";
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const others = PRODUCTS.filter((other) => other.slug !== product.slug);
+const crumbs = [
+  { name: "Products", path: "/products/" },
+  { name: product.name, path: `/products/${product.slug}/` },
+];
+---
+
+<Layout
+  title={product.seoTitle}
+  description={product.description}
+  jsonLd={buildProductSchema(product)}
+>
+  <PageHeader title={product.name} lead={product.summary} crumbs={crumbs} />
+
+  <section class="band">
+    <div class="container split">
+      <aside class="stack-lg">
+        {product.image && <Figure image={product.image} eager />}
+        {
+          product.approvals && (
+            <div class="card stack">
+              <h2 class="t-h3">Approvals and standards</h2>
+              <ul class="bullets">
+                {product.approvals.map((approval) => (
+                  <li>{approval}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        <div class="card stack">
+          <h2 class="t-h3">Enquiries</h2>
+          <p class="ink-2">Send drawings and specifications for a quotation.</p>
+          <p>
+            <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </p>
+          <p>
+            <a class="link" href={SITE.phone.href}>{SITE.phone.display}</a>
+          </p>
+        </div>
+      </aside>
+
+      <div class="stack-lg">
+        <div class="stack t-lead">
+          {product.intro.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        {
+          product.sections.map((section) => (
+            <section class="stack">
+              <h2 class="t-h3">{section.title}</h2>
+              {section.paragraphs?.map((paragraph) => (
+                <p class="ink-2">{paragraph}</p>
+              ))}
+              {section.items && (
+                <ul class="bullets">
+                  {section.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+              {section.specs && <SpecList rows={section.specs} />}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-card">
+    <div class="container">
+      <div class="band-head">
+        <h2 class="t-h2">Other products</h2>
+      </div>
+      <ProductRows products={others} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

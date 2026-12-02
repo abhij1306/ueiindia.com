@@ -1,0 +1,20 @@
+---
+import type { SpecRow } from "@/data/types";
+
+interface Props {
+  rows: readonly SpecRow[];
+}
+
+const { rows } = Astro.props;
+---
+
+<dl class="spec">
+  {
+    rows.map((row) => (
+      <div>
+        <dt>{row.label}</dt>
+        <dd>{row.value}</dd>
+      </div>
+    ))
+  }
+</dl>
