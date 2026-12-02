@@ -1,22 +1,28 @@
 ---
+import { Image } from "astro:assets";
 import { ArrowRight } from "@lucide/astro";
-import ProductDrawing from "@/components/ProductDrawing.astro";
+import { PRODUCT_PICTURES } from "@/data/images";
 import type { Product } from "@/data/types";
 
 interface Props {
   product: Product;
-  draw?: "load" | "view";
-  /** Seconds before this card's drawing starts, to stagger a row. */
-  delay?: number;
   heading?: "h2" | "h3";
+  eager?: boolean;
 }
 
-const { product, draw, delay = 0.1, heading: Heading = "h3" } = Astro.props;
+const { product, heading: Heading = "h3", eager = false } = Astro.props;
+const picture = PRODUCT_PICTURES[product.slug];
 ---
 
-<a class="product-card" href={`/products/${product.slug}/`} style={`--draw-delay: ${delay}s`}>
-  <div class="product-card-panel on-dark">
-    <ProductDrawing slug={product.slug} draw={draw} />
+<a class="product-card" href={`/products/${product.slug}/`}>
+  <div class="product-card-picture">
+    <Image
+      src={picture.src}
+      alt={picture.alt}
+      widths={[320, 480, 640]}
+      sizes="(min-width: 900px) 300px, (min-width: 640px) 50vw, 82vw"
+      loading={eager ? "eager" : "lazy"}
+    />
   </div>
   <div class="product-card-body">
     <Heading class="t-h3">{product.name}</Heading>

@@ -51,17 +51,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* "pending" is set by script on drawings that have not been seen yet. */
-  .drawing[data-draw="pending"] :is(path, rect, circle):not(.faint) {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-
-  .drawing[data-draw="pending"] :is(text, .faint) {
-    opacity: 0;
-  }
-
-  .drawing:is([data-draw="load"], [data-draw="run"]) :is(path, rect, circle):not(.faint) {
+  .drawing[data-draw="load"] :is(path, rect, circle):not(.faint) {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     animation-name: draw-stroke;
@@ -71,11 +61,11 @@
     animation-delay: var(--draw-delay, 0.1s);
   }
 
-  .drawing:is([data-draw="load"], [data-draw="run"]) .accent {
+  .drawing[data-draw="load"] .accent {
     animation-delay: calc(var(--draw-delay, 0.1s) + 0.7s);
   }
 
-  .drawing:is([data-draw="load"], [data-draw="run"]) :is(text, .faint) {
+  .drawing[data-draw="load"] :is(text, .faint) {
     animation-name: draw-fade;
     animation-duration: 0.6s;
     animation-fill-mode: backwards;
@@ -83,7 +73,7 @@
   }
 }
 
-/* Product card: a drawing panel over a title and one line of summary. The whole card is a link. */
+/* Product card: a picture over a title and one line of summary. The whole card is a link. */
 .product-card {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -104,21 +94,21 @@
   box-shadow: 0 8px 24px rgb(27 26 24 / 0.1);
 }
 
-.product-card-panel {
-  padding: 24px 32px;
-  background-color: var(--color-dark);
-  background-image:
-    linear-gradient(rgb(245 244 241 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(245 244 241 / 0.05) 1px, transparent 1px);
-  background-size: 16px 16px;
-  color: #e7e4dd;
+.product-card-picture {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-inset);
 }
 
-.product-card-panel .drawing {
-  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+.product-card-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.product-card:hover .product-card-panel .drawing {
+.product-card:hover .product-card-picture img {
   transform: scale(1.04);
 }
 

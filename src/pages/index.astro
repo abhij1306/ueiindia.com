@@ -3,6 +3,7 @@ import { ArrowRight } from "@lucide/astro";
 import CtaBand from "@/components/CtaBand.astro";
 import Figure from "@/components/Figure.astro";
 import Hero from "@/components/Hero.astro";
+import ProductDeck from "@/components/ProductDeck.astro";
 import ProductRail from "@/components/ProductRail.astro";
 import SpecList from "@/components/SpecList.astro";
 import { MACHINING, TESTING, WELDING } from "@/data/capabilities";
@@ -29,11 +30,23 @@ const shopFacts = [
 
   <section class="band">
     <div class="container">
-      <ProductRail
-        title="What we build"
-        lead="Engineered fabrications and machined components for rail, bridges, power generation, process plants and motor manufacturers."
-        products={PRODUCTS}
-      />
+      <div class="showcase-desktop">
+        <div class="band-head">
+          <h2 class="t-h2 measure-display">What we build</h2>
+          <p class="t-lead ink-2 measure-reading">
+            Engineered fabrications and machined components for rail, bridges, power generation,
+            process plants and motor manufacturers.
+          </p>
+        </div>
+        <ProductDeck products={PRODUCTS} />
+      </div>
+      <div class="showcase-mobile">
+        <ProductRail
+          title="What we build"
+          lead="Engineered fabrications and machined components for rail, bridges, power generation, process plants and motor manufacturers."
+          products={PRODUCTS}
+        />
+      </div>
     </div>
   </section>
 
@@ -140,6 +153,20 @@ const shopFacts = [
 </Layout>
 
 <style>
+  .showcase-desktop {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .showcase-desktop {
+      display: block;
+    }
+
+    .showcase-mobile {
+      display: none;
+    }
+  }
+
   @media (min-width: 640px) {
     .sectors {
       grid-template-columns: repeat(2, minmax(0, 1fr));
