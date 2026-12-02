@@ -1,0 +1,120 @@
+---
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
+import ProductCard from "@/components/ProductCard.astro";
+import type { Product } from "@/data/types";
+
+interface Props {
+  title: string;
+  lead?: string;
+  products: readonly Product[];
+}
+
+const { title, lead, products } = Astro.props;
+---
+
+<div class="rail" data-rail>
+  <div class="rail-head">
+    <div class="stack">
+      <h2 class="t-h2">{title}</h2>
+      {lead && <p class="t-lead ink-2 measure-reading">{lead}</p>}
+    </div>
+    <div class="rail-controls">
+      <button class="rail-button" type="button" data-rail-prev aria-label="Previous products">
+        <ChevronLeft aria-hidden="true" />
+      </button>
+      <button class="rail-button" type="button" data-rail-next aria-label="Next products">
+        <ChevronRight aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+  <ul class="rail-track" data-rail-track tabindex="-1">
+    {
+      products.map((product) => (
+        <li>
+          <ProductCard product={product} draw="view" />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  import "@/scripts/product-rail";
+</script>
+
+<style>
+  .rail-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .rail-controls {
+    display: flex;
+    flex: none;
+    gap: 8px;
+  }
+
+  .rail-button {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    border: 1px solid rgb(27 26 24 / 0.22);
+    background: var(--color-card);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .rail-button:hover:not(:disabled) {
+    background: var(--color-inset);
+  }
+
+  .rail-button:disabled {
+    color: rgb(85 81 74 / 0.6);
+    cursor: default;
+  }
+
+  .rail-button :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  .rail-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(320px, 82%);
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Room for the card shadow and focus ring inside the scroll box. */
+    margin: -8px;
+    padding: 8px;
+    scroll-padding-inline: 8px;
+  }
+
+  .rail-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rail-track > li {
+    scroll-snap-align: start;
+  }
+
+  /* A fade on the far edge says there is more to scroll to. */
+  .rail:not([data-at-end]) .rail-track {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rail-track {
+      scroll-behavior: smooth;
+    }
+  }
+</style>

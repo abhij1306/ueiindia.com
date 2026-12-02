@@ -8,31 +8,41 @@ interface Props {
 }
 
 const { title, lead, crumbs } = Astro.props;
+const hasAside = Astro.slots.has("aside");
 ---
 
 <section class="page-header on-dark">
-  <div class="container stack">
-    <nav aria-label="Breadcrumb">
-      <ol class="breadcrumb">
-        <li><a href="/">Home</a></li>
-        {
-          crumbs.map((crumb, index) => (
-            <>
-              <li aria-hidden="true">/</li>
-              <li>
-                {index === crumbs.length - 1 ? (
-                  <span aria-current="page">{crumb.name}</span>
-                ) : (
-                  <a href={crumb.path}>{crumb.name}</a>
-                )}
-              </li>
-            </>
-          ))
-        }
-      </ol>
-    </nav>
-    <h1 class="t-h1 measure-display">{title}</h1>
-    {lead && <p class="t-lead ink-2 measure-reading">{lead}</p>}
+  <div class:list={["container", hasAside && "page-header-split"]}>
+    <div class="stack">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          {
+            crumbs.map((crumb, index) => (
+              <>
+                <li aria-hidden="true">/</li>
+                <li>
+                  {index === crumbs.length - 1 ? (
+                    <span aria-current="page">{crumb.name}</span>
+                  ) : (
+                    <a href={crumb.path}>{crumb.name}</a>
+                  )}
+                </li>
+              </>
+            ))
+          }
+        </ol>
+      </nav>
+      <h1 class="t-h1 measure-display">{title}</h1>
+      {lead && <p class="t-lead ink-2 measure-reading">{lead}</p>}
+    </div>
+    {
+      hasAside && (
+        <div class="page-header-aside">
+          <slot name="aside" />
+        </div>
+      )
+    }
   </div>
 </section>
 
@@ -41,5 +51,28 @@ const { title, lead, crumbs } = Astro.props;
     background: var(--color-dark);
     padding-block: 48px 64px;
     border-top: 1px solid var(--color-line-dark);
+  }
+
+  .page-header-split {
+    display: grid;
+    gap: 32px 64px;
+    align-items: center;
+  }
+
+  .page-header-aside {
+    max-width: 320px;
+    color: #e7e4dd;
+  }
+
+  @media (min-width: 900px) {
+    .page-header-split {
+      grid-template-columns: minmax(0, 1fr) 320px;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .page-header-aside {
+      display: none;
+    }
   }
 </style>

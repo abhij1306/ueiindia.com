@@ -2,7 +2,8 @@
 import CtaBand from "@/components/CtaBand.astro";
 import Figure from "@/components/Figure.astro";
 import PageHeader from "@/components/PageHeader.astro";
-import ProductRows from "@/components/ProductRows.astro";
+import ProductDrawing from "@/components/ProductDrawing.astro";
+import ProductRail from "@/components/ProductRail.astro";
 import SpecList from "@/components/SpecList.astro";
 import { PRODUCTS } from "@/data/products";
 import { SITE } from "@/data/site";
@@ -32,7 +33,9 @@ const crumbs = [
   jsonLd={buildProductSchema(product)}
   enquiryProduct={product.name}
 >
-  <PageHeader title={product.name} lead={product.summary} crumbs={crumbs} />
+  <PageHeader title={product.name} lead={product.summary} crumbs={crumbs}>
+    <ProductDrawing slot="aside" slug={product.slug} draw="load" labels />
+  </PageHeader>
 
   <section class="band">
     <div class="container split">
@@ -90,10 +93,7 @@ const crumbs = [
 
   <section class="band band-card">
     <div class="container">
-      <div class="band-head">
-        <h2 class="t-h2">Other products</h2>
-      </div>
-      <ProductRows products={others} />
+      <ProductRail title="Other products" products={others} />
     </div>
   </section>
 
