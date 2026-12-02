@@ -38,6 +38,11 @@ import { CTA, SITE } from "@/data/site";
           <ArrowRight aria-hidden="true" />
         </a>
         <a class="btn btn-secondary" href={CTA.secondary.href}>{CTA.secondary.label}</a>
+        <button class="hero-toggle" id="hero-toggle" type="button" hidden>
+          <Pause class="icon-pause" aria-hidden="true" />
+          <Play class="icon-play" aria-hidden="true" />
+          <span class="hero-toggle-label">Pause video</span>
+        </button>
       </div>
     </div>
 
@@ -52,11 +57,6 @@ import { CTA, SITE } from "@/data/site";
           ))
         }
       </dl>
-      <button class="hero-toggle" id="hero-toggle" type="button" hidden>
-        <Pause class="icon-pause" aria-hidden="true" />
-        <Play class="icon-play" aria-hidden="true" />
-        <span class="hero-toggle-label">Pause video</span>
-      </button>
     </div>
   </div>
 </section>

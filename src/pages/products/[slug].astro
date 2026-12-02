@@ -30,6 +30,7 @@ const crumbs = [
   title={product.seoTitle}
   description={product.description}
   jsonLd={buildProductSchema(product)}
+  enquiryProduct={product.name}
 >
   <PageHeader title={product.name} lead={product.summary} crumbs={crumbs} />
 

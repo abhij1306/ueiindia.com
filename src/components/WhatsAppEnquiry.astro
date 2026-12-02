@@ -1,0 +1,172 @@
+---
+import { MessageCircle, X } from "@lucide/astro";
+import { PRODUCTS } from "@/data/products";
+import { SITE } from "@/data/site";
+
+interface Props {
+  /** Product selected when the panel opens, on product pages. */
+  product?: string;
+}
+
+const { product } = Astro.props;
+---
+
+<a class="wa-launch" href={SITE.whatsapp} rel="noopener" data-whatsapp-open>
+  <MessageCircle aria-hidden="true" />
+  WhatsApp us
+</a>
+
+<dialog class="wa-panel" id="wa-panel" aria-labelledby="wa-title">
+  <form class="stack-lg" id="wa-form" data-number={SITE.whatsappNumber}>
+    <div class="wa-head">
+      <div class="stack wa-head-text">
+        <h2 class="t-h3" id="wa-title">Enquire on WhatsApp</h2>
+        <p class="t-small ink-2">
+          Add what you know. WhatsApp opens with the message ready, and you can attach drawings in
+          the chat.
+        </p>
+      </div>
+      <button class="wa-close" type="button" id="wa-close" aria-label="Close">
+        <X aria-hidden="true" />
+      </button>
+    </div>
+
+    <div class="stack">
+      <div class="field">
+        <label for="wa-product">Product</label>
+        <select id="wa-product" name="product">
+          <option value="General enquiry">General enquiry</option>
+          {
+            PRODUCTS.map((item) => (
+              <option value={item.name} selected={item.name === product}>
+                {item.name}
+              </option>
+            ))
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="wa-quantity">Quantity or tonnage</label>
+        <input id="wa-quantity" name="quantity" type="text" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="wa-drawings">Drawings</label>
+        <select id="wa-drawings" name="drawings">
+          <option value="">Not specified</option>
+          <option value="Ready to share">Ready to share</option>
+          <option value="Not ready yet">Not ready yet</option>
+        </select>
+      </div>
+      <div class="wa-pair">
+        <div class="field">
+          <label for="wa-name">Name</label>
+          <input id="wa-name" name="name" type="text" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="wa-company">Company</label>
+          <input id="wa-company" name="company" type="text" autocomplete="organization" />
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" type="submit">
+      <MessageCircle aria-hidden="true" />
+      Open WhatsApp
+    </button>
+  </form>
+</dialog>
+
+<script>
+  import "@/scripts/whatsapp-enquiry";
+</script>
+
+<style>
+  .wa-launch {
+    position: fixed;
+    right: var(--pad-inline);
+    bottom: 24px;
+    z-index: 30;
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: #075e54;
+    color: #fff;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.18),
+      0 6px 20px rgb(19 18 17 / 0.3);
+  }
+
+  .wa-launch:hover {
+    background: #054d45;
+  }
+
+  .wa-launch :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .wa-panel {
+    position: fixed;
+    inset: auto var(--pad-inline) 24px auto;
+    width: min(400px, calc(100vw - 2 * var(--pad-inline)));
+    max-height: calc(100dvh - 48px);
+    margin: 0;
+    padding: 24px;
+    overflow-y: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-card);
+    color: var(--color-ink);
+    box-shadow: 0 16px 48px rgb(19 18 17 / 0.28);
+  }
+
+  .wa-panel::backdrop {
+    background: rgb(19 18 17 / 0.4);
+  }
+
+  .wa-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .wa-head-text {
+    gap: 4px;
+  }
+
+  .wa-close {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    border: 1px solid rgb(27 26 24 / 0.22);
+    background: var(--color-card);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .wa-close:hover {
+    background: var(--color-inset);
+  }
+
+  .wa-close :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .wa-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+</style>

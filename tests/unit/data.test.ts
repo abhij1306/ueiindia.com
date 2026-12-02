@@ -4,6 +4,7 @@ import { ROLES } from "../../src/data/careers";
 import { APPROVAL_DOCUMENTS } from "../../src/data/company";
 import { PRODUCTS_POWER } from "../../src/data/products-power";
 import { NAV_LINKS, SITE } from "../../src/data/site";
+import { buildMessage } from "../../src/lib/whatsapp";
 
 // products.ts imports images through Astro, so the image-free half is checked here and the
 // built pages are checked by scripts/validate-build.mjs.
@@ -37,6 +38,31 @@ describe("site data", () => {
       expect(role.responsibilities.length).toBeGreaterThan(0);
       expect(role.requirements.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("whatsapp enquiry message", () => {
+  it("includes only the lines the visitor filled in", () => {
+    expect(
+      buildMessage({
+        product: "Transformer tanks and fittings",
+        quantity: "",
+        drawings: "",
+        name: "",
+        company: "",
+      }),
+    ).toBe("Enquiry: Transformer tanks and fittings");
+    expect(
+      buildMessage({
+        product: "Railway bridge girders",
+        quantity: "4 spans",
+        drawings: "Ready to share",
+        name: "A. Rao",
+        company: "Acme Rail",
+      }),
+    ).toBe(
+      "Enquiry: Railway bridge girders\nQuantity: 4 spans\nDrawings: Ready to share\nFrom: A. Rao, Acme Rail",
+    );
   });
 });
 
