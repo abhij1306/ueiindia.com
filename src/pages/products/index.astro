@@ -34,7 +34,7 @@ const crumbs = [{ name: "Products", path: "/products/" }];
         {
           PRODUCTS.map((product, index) => (
             <li>
-              <ProductCard product={product} draw="load" delay={0.1 + index * 0.08} heading="h2" />
+              <ProductCard product={product} heading="h2" eager={index < 4} />
             </li>
           ))
         }

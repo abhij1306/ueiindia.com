@@ -1,4 +1,12 @@
 import type { ImageMetadata } from "astro";
+import productRailwayBridgeGirders from "@/assets/images/products/railway-bridge-girders.jpg";
+import productHeatExchangersPressureVessels from "@/assets/images/products/heat-exchangers-pressure-vessels.jpg";
+import productRailwayLocoWagonComponents from "@/assets/images/products/railway-loco-wagon-components.jpg";
+import productHydroPowerComponents from "@/assets/images/products/hydro-power-components.jpg";
+import productHtLtMotorComponents from "@/assets/images/products/ht-lt-motor-components.jpg";
+import productPhaseSegregatedTerminalBoxes from "@/assets/images/products/phase-segregated-terminal-boxes.jpg";
+import productTransformerTanks from "@/assets/images/products/transformer-tanks.jpg";
+import productEpoxyInsulationRubberComponents from "@/assets/images/products/epoxy-insulation-rubber-components.jpg";
 import cncCutting from "@/assets/images/film/cnc-cutting.jpg";
 import craneBay from "@/assets/images/film/crane-bay.jpg";
 import drillOperator from "@/assets/images/film/drill-operator.jpg";
@@ -60,3 +68,39 @@ export const PHOTOS = {
   trussBridge: { src: trussBridge, alt: "Steel truss railway bridge" },
   verticalLathe: { src: verticalLathe, alt: "Vertical turret lathe in the UEI machine shop" },
 } satisfies Record<string, SiteImage>;
+
+/** Illustrative product pictures supplied by the owner, keyed by product slug. Used on cards. */
+export const PRODUCT_PICTURES: Record<string, SiteImage> = {
+  "railway-bridge-girders": {
+    src: productRailwayBridgeGirders,
+    alt: "Long steel plate girders laid out on a fabrication shop floor",
+  },
+  "heat-exchangers-pressure-vessels": {
+    src: productHeatExchangersPressureVessels,
+    alt: "Pressure vessels and a tube bundle under assembly in a workshop",
+  },
+  "railway-loco-wagon-components": {
+    src: productRailwayLocoWagonComponents,
+    alt: "Bogie frames and wheelsets on a fabrication shop floor",
+  },
+  "hydro-power-components": {
+    src: productHydroPowerComponents,
+    alt: "Turbine runner and spiral casing sections in a heavy fabrication bay",
+  },
+  "ht-lt-motor-components": {
+    src: productHtLtMotorComponents,
+    alt: "Motor stator frames, rotors and end shields in a workshop",
+  },
+  "phase-segregated-terminal-boxes": {
+    src: productPhaseSegregatedTerminalBoxes,
+    alt: "Steel terminal boxes being assembled on a workbench",
+  },
+  "transformer-tanks": {
+    src: productTransformerTanks,
+    alt: "Fabricated transformer tanks with fittings on a shop floor",
+  },
+  "epoxy-insulation-rubber-components": {
+    src: productEpoxyInsulationRubberComponents,
+    alt: "Epoxy insulators, rubber gaskets and moulded parts on a workbench",
+  },
+};

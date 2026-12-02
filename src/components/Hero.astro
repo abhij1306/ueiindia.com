@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Pause, Play } from "@lucide/astro";
+import { ArrowRight } from "@lucide/astro";
 import { PLANT_FACTS } from "@/data/capabilities";
 import { CTA, SITE } from "@/data/site";
 ---
@@ -38,11 +38,6 @@ import { CTA, SITE } from "@/data/site";
           <ArrowRight aria-hidden="true" />
         </a>
         <a class="btn btn-secondary" href={CTA.secondary.href}>{CTA.secondary.label}</a>
-        <button class="hero-toggle" id="hero-toggle" type="button" hidden>
-          <Pause class="icon-pause" aria-hidden="true" />
-          <Play class="icon-play" aria-hidden="true" />
-          <span class="hero-toggle-label">Pause video</span>
-        </button>
       </div>
     </div>
 
@@ -63,31 +58,13 @@ import { CTA, SITE } from "@/data/site";
 
 <script>
   const video = document.querySelector<HTMLVideoElement>("#hero-video");
-  const toggle = document.querySelector<HTMLButtonElement>("#hero-toggle");
-  const label = toggle?.querySelector<HTMLElement>(".hero-toggle-label");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saveData =
+    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
+    true;
 
-  if (video && toggle && label) {
-    const sync = () => {
-      toggle.toggleAttribute("data-paused", video.paused);
-      label.textContent = video.paused ? "Play video" : "Pause video";
-    };
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData =
-      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
-      true;
-
-    toggle.hidden = false;
-    video.addEventListener("play", sync);
-    video.addEventListener("pause", sync);
-    toggle.addEventListener("click", () => {
-      if (video.paused) void video.play();
-      else video.pause();
-    });
-    sync();
-
-    // The film plays on its own unless the visitor asked for less motion or less data.
-    if (!reducedMotion && !saveData) video.play().catch(sync);
-  }
+  // The film plays on its own unless the visitor asked for less motion or less data.
+  if (video && !reducedMotion && !saveData) video.play().catch(() => {});
 </script>
 
 <style>
@@ -162,38 +139,5 @@ import { CTA, SITE } from "@/data/site";
 
   .hero-facts dt {
     color: var(--color-on-dark-2);
-  }
-
-  .hero-toggle {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 12px;
-    border-radius: var(--radius);
-    border: 1px solid rgb(245 244 241 / 0.32);
-    background: rgb(19 18 17 / 0.4);
-    color: var(--color-on-dark);
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: pointer;
-  }
-
-  .hero-toggle[hidden] {
-    display: none;
-  }
-
-  .hero-toggle :global(svg) {
-    width: 14px;
-    height: 14px;
-  }
-
-  .hero-toggle :global(.icon-play),
-  .hero-toggle[data-paused] :global(.icon-pause) {
-    display: none;
-  }
-
-  .hero-toggle[data-paused] :global(.icon-play) {
-    display: block;
   }
 </style>

@@ -31,7 +31,7 @@ const { title, lead, products } = Astro.props;
     {
       products.map((product) => (
         <li>
-          <ProductCard product={product} draw="view" />
+          <ProductCard product={product} />
         </li>
       ))
     }

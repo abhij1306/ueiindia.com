@@ -5,8 +5,8 @@
  */
 interface Props {
   slug: string;
-  /** "load" draws the strokes in on page load, "view" when the drawing scrolls into view. */
-  draw?: "load" | "view";
+  /** Draw the strokes in on page load. */
+  draw?: "load";
   /** Small annotation labels. Off at thumbnail sizes. */
   labels?: boolean;
   class?: string;
