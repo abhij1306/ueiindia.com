@@ -2,6 +2,7 @@
 import "@/styles/globals.css";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import WhatsAppEnquiry from "@/components/WhatsAppEnquiry.astro";
 import { SITE } from "@/data/site";
 import type { JsonLd } from "@/lib/schema";
 import fontUrl from "@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url";
@@ -14,6 +15,8 @@ interface Props {
   /** The header sits over a full-bleed hero instead of above the page. */
   overlayHeader?: boolean;
   preloadImage?: string;
+  /** Product preselected in the WhatsApp enquiry panel. */
+  enquiryProduct?: string;
 }
 
 const {
@@ -23,6 +26,7 @@ const {
   jsonLd,
   overlayHeader = false,
   preloadImage,
+  enquiryProduct,
 } = Astro.props;
 
 const canonical = `${SITE.url}${Astro.url.pathname}`;
@@ -78,5 +82,6 @@ const serializedJsonLd = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c"
       <slot />
     </main>
     <Footer />
+    <WhatsAppEnquiry product={enquiryProduct} />
   </body>
 </html>

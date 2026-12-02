@@ -31,7 +31,7 @@ When a redirect or header changes, change it in both places. A unit test checks 
 
 ## Open decisions
 
-1. **WhatsApp contact.** The site links to WhatsApp from the contact page, the same behaviour as the old site's chat button (it opens the Managing Director's personal number). Suggested replacement: a WhatsApp Business number with a short enquiry form in front of it (product, quantity, drawing available or not) that pre-fills the first message and can also route to the sales inbox. Decision pending with the owner.
+1. **WhatsApp number.** Decided by the owner on 2026-12-02: a floating "WhatsApp us" button on every page opens a short enquiry panel that pre-fills the first message, it uses the current number, and the Managing Director's mobile stays listed on the contact page. Still open: moving to a dedicated WhatsApp Business number (change `whatsappNumber` in `src/data/site.ts`).
 2. **Enquiry form delivery.** The form opens the visitor's email app. A form backend (for example Web3Forms, Formspree, or a Cloudflare Pages Function with email) would let enquiries arrive without an email app and allow file uploads for drawings.
 3. **MIS login.** The old site serves an internal MIS at `/pstb_mis` on the same domain. It must move to a subdomain (for example `mis.ueiindia.com`) before DNS for `ueiindia.com` points here.
 4. **Photography and logo.** Imagery comes from the 2015 company film and small photos from the old site. New product photos and a vector logo would lift the site.

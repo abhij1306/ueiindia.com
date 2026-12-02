@@ -15,6 +15,7 @@ export const SITE = {
     role: "Managing Director",
     phone: { display: "+91 97555 07873", href: "tel:+919755507873" },
   },
+  whatsappNumber: "919755507873",
   whatsapp:
     "https://wa.me/919755507873?text=Hello%2C%20I%20have%20an%20enquiry%20for%20United%20Engineering%20Industries.",
   address: {
